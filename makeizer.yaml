@@ -19,7 +19,7 @@ annotate:
   ontology_iri: "http://purl.obolibrary.org/obo/camo.owl"
   version_iri_template: "http://purl.obolibrary.org/obo/camo/releases/{date}/camo.owl"
   title: "Causal mosaic ontology"
-  description: "Causal mosaic ontology. Release {date}."
+  description: "This ontology describes causal relationship types based on the work of Illari & Russo (2014). Release {date}."
   license: "https://creativecommons.org/licenses/by/4.0/"
 
 # ── Output formats ──────────────────────────────────────────────────────────
