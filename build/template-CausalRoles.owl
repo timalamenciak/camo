@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.w3.org/2002/07/owl"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <Ontology/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_schemaMapping -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_schemaMapping"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000115 -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/BFO_0000023 -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_CausalRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_CausalRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+        <obo:CAMO_schemaMapping>CausalNode (any)</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>A role played by an entity in a causal structure. Subclass of BFO:0000023 (role). Nodes in the causal graph bear causal roles relative to a specific causal claim.</obo:IAO_0000115>
+        <rdfs:label>Causal Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_CauseRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_CauseRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CausalRole"/>
+        <obo:CAMO_schemaMapping>CausalEdge.subject</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by an entity that produces or makes a difference to the effect. Corresponds to the subject position in a CausalEdge.</obo:IAO_0000115>
+        <rdfs:label>Cause Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_ConfounderRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_ConfounderRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CausalRole"/>
+        <obo:CAMO_schemaMapping>CausalEdge (note in annotation_notes)</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by a variable that is a common cause of both C and E, creating a spurious association between them if uncontrolled. Evidence that confounders have been controlled is relevant to the interventionist and counterfactual accounts.</obo:IAO_0000115>
+        <rdfs:label>Confounder Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_DistalCauseRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_DistalCauseRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CauseRole"/>
+        <obo:CAMO_schemaMapping>CausalEdge.proximate_distal = distal</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by an upstream or root cause that produces the effect through one or more intermediate causes. Corresponds to proximate_distal: distal in CausalEdge.</obo:IAO_0000115>
+        <rdfs:label>Distal Cause Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_EffectRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_EffectRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CausalRole"/>
+        <obo:CAMO_schemaMapping>CausalEdge.object</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by an entity that is produced or made different by the cause. Corresponds to the object position in a CausalEdge.</obo:IAO_0000115>
+        <rdfs:label>Effect Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_MediatorRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_MediatorRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CausalRole"/>
+        <obo:CAMO_schemaMapping>MediationAnnotation.mediator_node_ids</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by an entity that lies on the causal pathway between cause and effect: C → M → E. Mediators are intermediate causes. Distinguished from moderators, which modify the strength or direction of the C→E relationship without being on the pathway. Annotated via MediationAnnotation.mediator_node_ids in the schema.</obo:IAO_0000115>
+        <rdfs:label>Mediator Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_ModeratorRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_ModeratorRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CausalRole"/>
+        <obo:CAMO_schemaMapping>ModerationAnnotation.moderator_node_ids</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by a third variable Z that modifies the strength or direction of the C→E relationship without lying on the causal pathway. Also called &apos;effect modifier&apos; or &apos;interaction variable&apos;. Distinguished from mediators. Annotated via ModerationAnnotation.moderator_node_ids in the schema.</obo:IAO_0000115>
+        <rdfs:label>Moderator Role</rdfs:label>
+    </Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_ProximateCauseRole -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/CAMO_ProximateCauseRole">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_CauseRole"/>
+        <obo:CAMO_schemaMapping>CausalEdge.proximate_distal = proximate</obo:CAMO_schemaMapping>
+        <obo:IAO_0000115>The role borne by an immediate or direct cause — the last step before the effect. Corresponds to proximate_distal: proximate in CausalEdge.</obo:IAO_0000115>
+        <rdfs:label>Proximate Cause Role</rdfs:label>
+    </Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+

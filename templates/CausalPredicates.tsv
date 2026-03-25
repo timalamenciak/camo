@@ -1,0 +1,15 @@
+ID	Type	Label	Definition	SubProperty Of	Sign	FCM Default Weight	Biolink/RO Mapping
+ID	TYPE	A rdfs:label	A IAO:0000115	SP %	A camo:sign	A camo:fcmDefaultWeight	A oboInOwl:hasDbXref
+camo:causal_relation	owl:ObjectProperty	causal relation	Root object property for all causal relationships in CAMO. All specific causal predicates are subproperties of this. SubProperty of RO:causally_upstream_of.	RO:0002404	unspecified	0.0	RO:0002404
+camo:causes	owl:ObjectProperty	causes	Direct positive causation: C produces E. Unhedged causal assertion.	camo:causal_relation	positive	0.7	biolink:causes
+camo:contributes_to	owl:ObjectProperty	contributes to	C is one of several contributing factors to E. Partial or INUS-type causation.	camo:causal_relation	positive	0.4	biolink:contributes_to
+camo:enables	owl:ObjectProperty	enables	C facilitates or promotes E but is not sufficient alone.	camo:causal_relation	positive	0.5	biolink:enables
+camo:prevents	owl:ObjectProperty	prevents	C inhibits, blocks, or reduces E. Negative causal relationship.	camo:causal_relation	negative	-0.6	biolink:prevents
+camo:disrupts	owl:ObjectProperty	disrupts	C degrades, suppresses, or disrupts E.	camo:causal_relation	negative	-0.5	biolink:disrupts
+camo:regulates	owl:ObjectProperty	regulates	C modulates E — direction may be positive or negative; use for bidirectional or unclear sign.	camo:causal_relation	variable	0.0	biolink:regulates
+camo:positively_regulates	owl:ObjectProperty	positively regulates	C upregulates or increases E.	camo:regulates	positive	0.5	RO:0002213
+camo:negatively_regulates	owl:ObjectProperty	negatively regulates	C downregulates or decreases E.	camo:regulates	negative	-0.5	RO:0002212
+camo:mediates	owl:ObjectProperty	mediates	M is on the causal pathway between C and E. Not a subproperty of causal_relation (mediators are intermediate causes, not upstream causes of the final effect). Use with MediatorRole.	owl:topObjectProperty	pathway	0.0	
+camo:moderates	owl:ObjectProperty	moderates	Z modifies the strength or direction of the C→E relationship without lying on the causal pathway. Use with ModeratorRole.	owl:topObjectProperty	modifier	0.0	
+camo:associated_with	owl:ObjectProperty	associated with	Statistical or observational association without causal commitment. NOT a subproperty of camo:causal_relation.	owl:topObjectProperty	unspecified	0.3	biolink:associated_with
+camo:correlated_with	owl:ObjectProperty	correlated with	Statistical correlation without direction or causal commitment. NOT a subproperty of camo:causal_relation.	owl:topObjectProperty	unspecified	0.2	biolink:correlated_with

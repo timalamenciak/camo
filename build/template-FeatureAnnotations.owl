@@ -1,0 +1,243 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.w3.org/2002/07/owl"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:terms="http://purl.org/dc/terms/">
+    <Ontology/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_contributing_sole -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_contributing_sole">
+        <obo:CAMO_range>ContributingSoleEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.contributing_sole</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether C is presented as the only cause of E (sole) or as one of several contributing factors (contributing). Most ecological causes are contributing. Closely related to INUS component account.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 4; Mackie (1965)</terms:source>
+        <rdfs:label>contributing vs. sole cause</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_determinism -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_determinism">
+        <obo:CAMO_range>DeterminismEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.determinism</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether C invariably produces E (deterministic) or merely raises its probability (probabilistic). Most ecological causation is probabilistic.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 8</terms:source>
+        <rdfs:label>determinism</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_direction -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_direction">
+        <obo:CAMO_range>DirectionAnnotation</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.direction</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether the causal relationship is asymmetric (C causes E but E does not cause C). Direction status: asserted, uncertain, bidirectional, not_addressed. Evidence: experimental, temporal_precedence, theoretical, structural_model.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Chs. 9-10; Pearl (2000)</terms:source>
+        <rdfs:label>direction / asymmetry</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_mediation -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_mediation">
+        <obo:CAMO_range>MediationAnnotation</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.mediation</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether a mediating pathway M is identified between C and E (C→M→E). Mediator node IDs and pathway description are sub-fields.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 5; Levels of causation</terms:source>
+        <rdfs:label>mediation</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_moderation -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_moderation">
+        <obo:CAMO_range>ModerationAnnotation</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.moderation</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether a third variable Z modifies the C→E relationship without being on the causal pathway. Interaction types: synergistic, antagonistic, qualitative, quantitative.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 14; Cartwright (1989)</terms:source>
+        <rdfs:label>moderation / effect modification</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_necessity -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_necessity">
+        <obo:CAMO_range>FeatureAssertionEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.necessity</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether C is necessary for E — E would not occur without C. Explicitly asserted, implicitly assumed, denied, or not addressed.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 4; Lewis (1973)</terms:source>
+        <rdfs:label>necessity</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_proportionality -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_proportionality">
+        <obo:CAMO_range>FeatureAssertionEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.proportionality</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether the magnitude of E is proportional to the magnitude of C (dose-response relationship). Related to Bradford Hill&apos;s &apos;biological gradient&apos;. Supports both probabilistic and variation accounts.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 8; Bradford Hill (1965)</terms:source>
+        <rdfs:label>proportionality</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_proximate_distal -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_proximate_distal">
+        <obo:CAMO_range>ProximateDistalEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.proximate_distal</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether C is a proximate (immediate, direct trigger) or distal (upstream, root) cause of E. Key for restoration ecology where practitioners need to target the right level of intervention.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 5</terms:source>
+        <rdfs:label>proximate / distal</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_range -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_range"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_schemaField -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_schemaField"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_specificity -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_specificity">
+        <obo:CAMO_range>FeatureAssertionEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.specificity</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether the causal relationship is specific — C causes E but not other effects, and E is not caused by other factors. Bradford Hill &apos;specificity&apos; viewpoint. Rarely holds strictly in ecology.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 8; Bradford Hill (1965)</terms:source>
+        <rdfs:label>specificity</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_stability -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_stability">
+        <obo:CAMO_range>FeatureAssertionEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.stability</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether the C→E relationship is stable across different contexts, populations, ecosystems, or time periods. Bradford Hill &apos;consistency&apos; and &apos;coherence&apos; viewpoints. Closely related to Woodward&apos;s invariance.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Chs. 10, 15; Woodward (2003)</terms:source>
+        <rdfs:label>stability / consistency</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_strength -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_strength">
+        <obo:CAMO_range>StrengthAnnotation</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.strength</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Effect size, magnitude, or dose-response characterization. Can be quantitative (RR=2.0, β=0.42, d=0.8) or qualitative (strong/moderate/weak). Bradford Hill &apos;strength&apos; and &apos;biological gradient&apos; viewpoints.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 8; Bradford Hill (1965)</terms:source>
+        <rdfs:label>effect strength</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_sufficiency -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_sufficiency">
+        <obo:CAMO_range>FeatureAssertionEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.sufficiency</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether C is sufficient for E — C alone guarantees E. Rarely claimed in ecology; usually C is only contributing.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 4; Mackie (1965)</terms:source>
+        <rdfs:label>sufficiency</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_temporal_ordering -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_temporal_ordering">
+        <obo:CAMO_range>FeatureAssertionEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.temporal_ordering</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether C is stated to precede E in time. Bradford Hill&apos;s &apos;temporality&apos; viewpoint — the only inarguable one.</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 5; Bradford Hill (1965)</terms:source>
+        <rdfs:label>temporal ordering</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_token_or_type -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_token_or_type">
+        <obo:CAMO_range>TokenTypeEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.token_or_type</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether the claim is singular (token: this specific event caused this specific outcome) or general (type: C-type causes E-type across instances).</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 5</terms:source>
+        <rdfs:label>token or type</rdfs:label>
+    </AnnotationProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000115 -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/source -->
+
+    <AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_reversibility -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_reversibility">
+        <obo:CAMO_range>ReversibilityEnum</obo:CAMO_range>
+        <obo:CAMO_schemaField>CausalEdge.reversibility</obo:CAMO_schemaField>
+        <obo:IAO_0000115>Whether removing C reverses E. Central to restoration ecology: reversible = recovery possible; irreversible = permanent change; hysteresis = recovery follows different trajectory than degradation. Informs agency account (can managers undo the effect?).</obo:IAO_0000115>
+        <terms:source>Illari &amp; Russo (2014) Ch. 17; Scheffer et al. (2001) alternative stable states</terms:source>
+        <rdfs:label>reversibility</rdfs:label>
+    </NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+

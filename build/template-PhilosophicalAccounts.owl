@@ -1,0 +1,245 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.w3.org/2002/07/owl"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <Ontology/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_accountFamily -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_accountFamily"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_annotatorTest -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_annotatorTest"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_canonicalQuestion -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_canonicalQuestion"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_evidenceAffinity -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_evidenceAffinity"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_linguisticCues -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_linguisticCues"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000115 -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Agency -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Agency">
+        <obo:CAMO_accountFamily>complementary</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper frame the C→E relationship explicitly in terms of what a manager, practitioner, or policy maker can do to achieve E? Look for prescriptive or recommendation language — what we should do, can do, or ought to do.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Can an agent bring about E by doing C?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>management_trials, adaptive_management, practice_evidence, restoration_study</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>managers can achieve Y by doing X; restoration prescription; we can restore; recommended intervention; adaptive management; by applying; to achieve Y, do X; effective management tool; conservation strategy; restoration protocol</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>C causes E if bringing about C would be an effective means for a free agent to bring about E. Von Wright (1971), Menzies &amp; Price (1993). Important for management and restoration prescriptions. Corresponds to Illari &amp; Russo Ch. 17.</obo:IAO_0000115>
+        <rdfs:label>agency / action causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Capacity -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Capacity">
+        <obo:CAMO_accountFamily>complementary</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper attribute a stable inherent property or power to C that, when conditions permit, tends to produce E? Look for functional trait language or capability descriptions rather than observed outcomes.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Does C have the power, capacity, or disposition to produce E?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>theoretical, trait_measurement, functional_ecology, trait_based_study</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>capacity to; disposition to; potential to; tendency to; has a propensity to; ability to recolonize; competitive ability; dispersal capacity; drought tolerance; functional trait; trait-mediated; power to; capability of; tends to</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>mechanism</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Real powers or dispositions inherent in things. Cartwright (1989) Nature&apos;s Capacities. Mumford &amp; Anjum (2011) dispositional theory: causation as dispositions tending towards effects, never guaranteeing them. Context-dependence of whether capacities are exercised. Corresponds to Illari &amp; Russo Ch. 14.</obo:IAO_0000115>
+        <rdfs:label>capacity / dispositional causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Counterfactual -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Counterfactual">
+        <obo:CAMO_accountFamily>difference_making</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper reason about what would have happened in the absence of C? Look for control groups, counterfactual language, or removal experiments.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Would E have occurred without C?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>experimental, potential_outcomes, control_group, natural_experiment</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>without X; in the absence of; had [C] not occurred; would not have; if X had not occurred; removal language; compared to control plots; counterfactual; potential outcomes</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Had C not occurred, E would not have occurred. Lewis (1973), revised as influence theory. Operationalized by potential outcomes / Rubin causal model. Corresponds to Illari &amp; Russo Ch. 9.</obo:IAO_0000115>
+        <rdfs:label>counterfactual causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_INUSComponent -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_INUSComponent">
+        <obo:CAMO_accountFamily>complementary</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper describe C as one of several factors that together produce E, where C alone is not enough but is required within that combination? Look for &apos;in combination with&apos;, &apos;multifactorial&apos;, &apos;synergistic with&apos;.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Is C a necessary component of a sufficient cause constellation?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>multifactorial_analysis, interaction_studies, sufficient_component_cause_model</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>contributing factor; one of several causes; component cause; in combination with; multifactorial; necessary but not sufficient; co-occurs with [other stressor]; interacts with; compounding factor; cumulative effect</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>C is an Insufficient but Necessary part of an Unnecessary but Sufficient condition. Mackie (1965). Rothman&apos;s sufficient-component cause model in epidemiology. Corresponds to Illari &amp; Russo Ch. 4.</obo:IAO_0000115>
+        <rdfs:label>INUS component causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_InformationTransmission -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_InformationTransmission">
+        <obo:CAMO_accountFamily>production</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper track a biological signal, biomarker, or environmental cue that carries information about C to produce E? Less common in ecology but relevant for biomarker studies, epigenetics, or chemical signalling.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>What information is transmitted from C to E?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>biomarker_tracking, signal_tracing, omics, chemical_ecology</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>signal; information channel; biomarker pathway; contaminant tracing; gene expression cascade; environmental signal; chemical cue; olfactory signal; epigenetic marker; biomarker of exposure</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>mechanism</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Causal production as transfer of information between system states. Collier (1999), Illari (2011). Generalizes beyond physics; handles absences. Corresponds to Illari &amp; Russo Ch. 13.</obo:IAO_0000115>
+        <rdfs:label>information transmission causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Interventionist -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Interventionist">
+        <obo:CAMO_accountFamily>difference_making</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper report results of deliberate manipulation of C (treatment vs. control)? Or does it claim the C→E relationship holds stably across different conditions?</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Does intervening on C change E? Is the relationship invariant across contexts?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>experimental, quasi_experimental, randomized_field_trial, natural_experiment</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>experimental manipulation of; removal led to; treatment resulted in; randomized trial showed; controlled experiment demonstrated; invariant under; robust to; holds across conditions; do(X); intervention on; stable relationship; replicable across sites</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>There exists an intervention on C that changes E or its probability distribution. Woodward (2003): invariant generalizations stable under intervention. Pearl do-calculus. Corresponds to Illari &amp; Russo Ch. 10 (manipulation and invariance).</obo:IAO_0000115>
+        <rdfs:label>interventionist causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Mechanistic -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Mechanistic">
+        <obo:CAMO_accountFamily>production</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper describe a step-by-step biological or ecological process by which C brings about E? Look for named pathways, trophic cascades, or mechanistic explanations that identify intermediate actors and their activities.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>What entities and activities produce E from C?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>mechanistic_study, process_tracing, lab_experiment, field_experiment</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>the mechanism by which; pathway from X to Y; exerts its effect via; step-by-step process; trophic cascade; mediated by; through the action of; downstream effect; upstream regulator; mechanistic basis</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>mechanism</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Entities and activities organized to produce the phenomenon. Machamer-Darden-Craver (2000), Illari &amp; Williamson (2012) consensus definition. Dominant in biology and ecology. Corresponds to Illari &amp; Russo Ch. 12.</obo:IAO_0000115>
+        <rdfs:label>mechanistic causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Probabilistic -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Probabilistic">
+        <obo:CAMO_accountFamily>difference_making</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper report that the chance, risk, or odds of E is higher when C is present?</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Does C raise the probability of E?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>epidemiological, statistical, observational, RR/OR/HR studies</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>increases the risk of; risk factor for; associated with [+ p-value or OR]; probability; odds ratio; relative risk; hazard ratio; P(E|C) &gt; P(E|¬C)</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>C raises the probability of E, conditioned on background factors. Reichenbach, Suppes, Eells. Operationalized by relative risks, odds ratios, and conditional probabilities. Corresponds to Illari &amp; Russo Ch. 8.</obo:IAO_0000115>
+        <rdfs:label>probabilistic causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Process -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Process">
+        <obo:CAMO_accountFamily>production</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper track the physical movement or transfer of a conserved quantity (energy, matter, nutrients, water, sediment) from C to E along a spatiotemporal path?</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>What conserved quantity is transmitted from C to E?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>physical_measurement, tracer_studies, flux_measurement, mass_balance</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>energy transfer; material flow; physical transmission; nutrient transport; water flow; sediment transport; carbon flux; nutrient cycling; mass balance; isotopic tracer; flow rate</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>mechanism</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Causal processes are spatiotemporal entities transmitting conserved quantities. Salmon mark-transmission theory; Dowe conserved quantity theory. Strongest in physics; limited but present in ecology (nutrient flows, energy transfer). Corresponds to Illari &amp; Russo Ch. 11.</obo:IAO_0000115>
+        <rdfs:label>process causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Regularity -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Regularity">
+        <obo:CAMO_accountFamily>complementary</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper report a consistent, repeated pattern across multiple studies, sites, or time points — without necessarily explaining the mechanism? Look for meta-analytic summaries or sweeping generalizations across datasets.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Does C-type always or usually precede E-type across repeated observations?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>repeated_observation, survey, monitoring, meta_analysis, systematic_review</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>wherever X appears Y follows; consistently observed; invariably accompanies; universal pattern; law-like; across all studies reviewed; general pattern; synthesis shows; meta-analysis confirms</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Constant conjunction between event types. Hume, Mill, neo-Humean accounts. Causation as repeated, regular succession across observations. Corresponds to Illari &amp; Russo Ch. 15.</obo:IAO_0000115>
+        <rdfs:label>regularity causation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_Variation -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_Variation">
+        <obo:CAMO_accountFamily>difference_making</obo:CAMO_accountFamily>
+        <obo:CAMO_annotatorTest>Does the paper use regression, SEM, or path analysis to show that changes in C correspond to changes in E across multiple sites, plots, or time points? Look for beta coefficients, path coefficients, or R² values.</obo:CAMO_annotatorTest>
+        <obo:CAMO_canonicalQuestion>Do variations in C systematically track variations in E across observations?</obo:CAMO_canonicalQuestion>
+        <obo:CAMO_evidenceAffinity>structural_equation_model, path_analysis, regression, mixed_model, longitudinal</obo:CAMO_evidenceAffinity>
+        <obo:CAMO_linguisticCues>path coefficient; regression coefficient; structural equation model; SEM; variance explained; path analysis; β = ; R² = ; standardized coefficient; effect of X on Y controlling for; mediation analysis; mixed-effects model; fixed effect of; random slope</obo:CAMO_linguisticCues>
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Causation as systematic co-variation between values of variables across cases or units. Russo&apos;s variation account (2009): C causes E when variations in C are systematically tracked by variations in E, measured across a population or sample. Operationalized by regression coefficients, path coefficients, and structural equation models. Distinct from probabilistic causality in that it focuses on the functional relationship between variable values, not just probability-raising. Corresponds to Illari &amp; Russo Ch. 16.</obo:IAO_0000115>
+        <rdfs:label>variation causation</rdfs:label>
+    </NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+

@@ -1,0 +1,236 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.w3.org/2002/07/owl"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
+    <Ontology/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_sign -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_sign"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000115 -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115"/>
+    
+
+
+    <!-- http://www.geneontology.org/formats/oboInOwl#hasDbXref -->
+
+    <AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_associated_with -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_associated_with">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <obo:CAMO_fcmDefaultWeight>0.3</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>unspecified</obo:CAMO_sign>
+        <obo:IAO_0000115>Statistical or observational association without causal commitment. NOT a subproperty of camo:causal_relation.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:associated_with</oboInOwl:hasDbXref>
+        <rdfs:label>associated with</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_causal_relation -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_causal_relation">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/RO_0002404"/>
+        <obo:CAMO_fcmDefaultWeight>0.0</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>unspecified</obo:CAMO_sign>
+        <obo:IAO_0000115>Root object property for all causal relationships in CAMO. All specific causal predicates are subproperties of this. SubProperty of RO:causally_upstream_of.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>RO:0002404</oboInOwl:hasDbXref>
+        <rdfs:label>causal relation</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_causes -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_causes">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_causal_relation"/>
+        <obo:CAMO_fcmDefaultWeight>0.7</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>positive</obo:CAMO_sign>
+        <obo:IAO_0000115>Direct positive causation: C produces E. Unhedged causal assertion.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:causes</oboInOwl:hasDbXref>
+        <rdfs:label>causes</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_contributes_to -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_contributes_to">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_causal_relation"/>
+        <obo:CAMO_fcmDefaultWeight>0.4</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>positive</obo:CAMO_sign>
+        <obo:IAO_0000115>C is one of several contributing factors to E. Partial or INUS-type causation.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:contributes_to</oboInOwl:hasDbXref>
+        <rdfs:label>contributes to</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_correlated_with -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_correlated_with">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <obo:CAMO_fcmDefaultWeight>0.2</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>unspecified</obo:CAMO_sign>
+        <obo:IAO_0000115>Statistical correlation without direction or causal commitment. NOT a subproperty of camo:causal_relation.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:correlated_with</oboInOwl:hasDbXref>
+        <rdfs:label>correlated with</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_disrupts -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_disrupts">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_causal_relation"/>
+        <obo:CAMO_fcmDefaultWeight>-0.5</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>negative</obo:CAMO_sign>
+        <obo:IAO_0000115>C degrades, suppresses, or disrupts E.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:disrupts</oboInOwl:hasDbXref>
+        <rdfs:label>disrupts</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_enables -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_enables">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_causal_relation"/>
+        <obo:CAMO_fcmDefaultWeight>0.5</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>positive</obo:CAMO_sign>
+        <obo:IAO_0000115>C facilitates or promotes E but is not sufficient alone.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:enables</oboInOwl:hasDbXref>
+        <rdfs:label>enables</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_mediates -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_mediates">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <obo:CAMO_fcmDefaultWeight>0.0</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>pathway</obo:CAMO_sign>
+        <obo:IAO_0000115>M is on the causal pathway between C and E. Not a subproperty of causal_relation (mediators are intermediate causes, not upstream causes of the final effect). Use with MediatorRole.</obo:IAO_0000115>
+        <rdfs:label>mediates</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_moderates -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_moderates">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <obo:CAMO_fcmDefaultWeight>0.0</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>modifier</obo:CAMO_sign>
+        <obo:IAO_0000115>Z modifies the strength or direction of the C→E relationship without lying on the causal pathway. Use with ModeratorRole.</obo:IAO_0000115>
+        <rdfs:label>moderates</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_negatively_regulates -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_negatively_regulates">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_regulates"/>
+        <obo:CAMO_fcmDefaultWeight>-0.5</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>negative</obo:CAMO_sign>
+        <obo:IAO_0000115>C downregulates or decreases E.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>RO:0002212</oboInOwl:hasDbXref>
+        <rdfs:label>negatively regulates</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_positively_regulates -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_positively_regulates">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_regulates"/>
+        <obo:CAMO_fcmDefaultWeight>0.5</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>positive</obo:CAMO_sign>
+        <obo:IAO_0000115>C upregulates or increases E.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>RO:0002213</oboInOwl:hasDbXref>
+        <rdfs:label>positively regulates</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_prevents -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_prevents">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_causal_relation"/>
+        <obo:CAMO_fcmDefaultWeight>-0.6</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>negative</obo:CAMO_sign>
+        <obo:IAO_0000115>C inhibits, blocks, or reduces E. Negative causal relationship.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:prevents</oboInOwl:hasDbXref>
+        <rdfs:label>prevents</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_regulates -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_regulates">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/CAMO_causal_relation"/>
+        <obo:CAMO_fcmDefaultWeight>0.0</obo:CAMO_fcmDefaultWeight>
+        <obo:CAMO_sign>variable</obo:CAMO_sign>
+        <obo:IAO_0000115>C modulates E — direction may be positive or negative; use for bidirectional or unclear sign.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>biolink:regulates</oboInOwl:hasDbXref>
+        <rdfs:label>regulates</rdfs:label>
+    </ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/RO_0002404 -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002404"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+

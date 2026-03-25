@@ -1,0 +1,1405 @@
+{
+  "graphs" : [ {
+    "id" : "http://purl.obolibrary.org/obo/camo.owl",
+    "meta" : {
+      "basicPropertyValues" : [ {
+        "pred" : "http://purl.org/dc/terms/description",
+        "val" : "Causal mosaic ontology. Release 2026-03-24."
+      }, {
+        "pred" : "http://purl.org/dc/terms/license",
+        "val" : "https://creativecommons.org/licenses/by/4.0/"
+      }, {
+        "pred" : "http://purl.org/dc/terms/title",
+        "val" : "Causal mosaic ontology"
+      }, {
+        "pred" : "http://www.w3.org/2000/01/rdf-schema#label",
+        "val" : "Causal mosaic ontology"
+      } ],
+      "version" : "http://purl.obolibrary.org/obo/camo/releases/2026-03-24/camo.owl"
+    },
+    "nodes" : [ {
+      "id" : "http://purl.obolibrary.org/obo/BFO_0000023",
+      "type" : "CLASS"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_CausalRole",
+      "lbl" : "Causal Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "A role played by an entity in a causal structure. Subclass of BFO:0000023 (role). Nodes in the causal graph bear causal roles relative to a specific causal claim."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "CausalNode (any)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_CauseRole",
+      "lbl" : "Cause Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by an entity that produces or makes a difference to the effect. Corresponds to the subject position in a CausalEdge."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "CausalEdge.subject"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ComplementaryAccount",
+      "lbl" : "Complementary Account",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "Structural and metaphysical accounts that complement the difference-making / production distinction. Includes INUS/necessary-sufficient components, capacities/dispositions, regularity, and agency accounts. These accounts do not fit neatly into either family but add important nuance to causal claims."
+        }
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ConfounderRole",
+      "lbl" : "Confounder Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by a variable that is a common cause of both C and E, creating a spurious association between them if uncontrolled. Evidence that confounders have been controlled is relevant to the interventionist and counterfactual accounts."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "CausalEdge (note in annotation_notes)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_DifferenceMakingAccount",
+      "lbl" : "Difference-Making Account",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "Accounts asking WHETHER C makes a difference to E. Includes probabilistic, counterfactual, interventionist, and variation accounts. Evidence from difference-making supports the correlation limb of the Russo-Williamson Thesis."
+        }
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_DistalCauseRole",
+      "lbl" : "Distal Cause Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by an upstream or root cause that produces the effect through one or more intermediate causes. Corresponds to proximate_distal: distal in CausalEdge."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "CausalEdge.proximate_distal = distal"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_EffectRole",
+      "lbl" : "Effect Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by an entity that is produced or made different by the cause. Corresponds to the object position in a CausalEdge."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "CausalEdge.object"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_MediatorRole",
+      "lbl" : "Mediator Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by an entity that lies on the causal pathway between cause and effect: C → M → E. Mediators are intermediate causes. Distinguished from moderators, which modify the strength or direction of the C→E relationship without being on the pathway. Annotated via MediationAnnotation.mediator_node_ids in the schema."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "MediationAnnotation.mediator_node_ids"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ModeratorRole",
+      "lbl" : "Moderator Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by a third variable Z that modifies the strength or direction of the C→E relationship without lying on the causal pathway. Also called 'effect modifier' or 'interaction variable'. Distinguished from mediators. Annotated via ModerationAnnotation.moderator_node_ids in the schema."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "ModerationAnnotation.moderator_node_ids"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_PhilosophicalAccount",
+      "lbl" : "Philosophical Account of Causation",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "A philosophical account or theory of causation invoked by a causal claim, per Illari & Russo (2014). Each account offers a different lens on what it means for C to cause E. Accounts are not mutually exclusive; a single causal claim may invoke multiple accounts simultaneously (causal pluralism, Ch. 23)."
+        }
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ProductionAccount",
+      "lbl" : "Production Account",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "Accounts asking HOW C brings about E — the causal mechanism or process. Includes mechanistic, process transmission, and information transmission accounts. Evidence from production accounts supports the mechanism limb of the Russo-Williamson Thesis."
+        }
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ProximateCauseRole",
+      "lbl" : "Proximate Cause Role",
+      "type" : "CLASS",
+      "meta" : {
+        "definition" : {
+          "val" : "The role borne by an immediate or direct cause — the last step before the effect. Corresponds to proximate_distal: proximate in CausalEdge."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+          "val" : "CausalEdge.proximate_distal = proximate"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_associated_with",
+      "lbl" : "associated with",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "Statistical or observational association without causal commitment. NOT a subproperty of camo:causal_relation."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:associated_with"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.3"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "unspecified"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_causal_relation",
+      "lbl" : "causal relation",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "Root object property for all causal relationships in CAMO. All specific causal predicates are subproperties of this. SubProperty of RO:causally_upstream_of."
+        },
+        "xrefs" : [ {
+          "val" : "RO:0002404"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.0"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "unspecified"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_causes",
+      "lbl" : "causes",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "Direct positive causation: C produces E. Unhedged causal assertion."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:causes"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.7"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "positive"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_contributes_to",
+      "lbl" : "contributes to",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C is one of several contributing factors to E. Partial or INUS-type causation."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:contributes_to"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.4"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "positive"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_correlated_with",
+      "lbl" : "correlated with",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "Statistical correlation without direction or causal commitment. NOT a subproperty of camo:causal_relation."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:correlated_with"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.2"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "unspecified"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_disrupts",
+      "lbl" : "disrupts",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C degrades, suppresses, or disrupts E."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:disrupts"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "-0.5"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "negative"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_enables",
+      "lbl" : "enables",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C facilitates or promotes E but is not sufficient alone."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:enables"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.5"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "positive"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_mediates",
+      "lbl" : "mediates",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "M is on the causal pathway between C and E. Not a subproperty of causal_relation (mediators are intermediate causes, not upstream causes of the final effect). Use with MediatorRole."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.0"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "pathway"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_moderates",
+      "lbl" : "moderates",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "Z modifies the strength or direction of the C→E relationship without lying on the causal pathway. Use with ModeratorRole."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.0"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "modifier"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_negatively_regulates",
+      "lbl" : "negatively regulates",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C downregulates or decreases E."
+        },
+        "xrefs" : [ {
+          "val" : "RO:0002212"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "-0.5"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "negative"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_positively_regulates",
+      "lbl" : "positively regulates",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C upregulates or increases E."
+        },
+        "xrefs" : [ {
+          "val" : "RO:0002213"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.5"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "positive"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_prevents",
+      "lbl" : "prevents",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C inhibits, blocks, or reduces E. Negative causal relationship."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:prevents"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "-0.6"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "negative"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_regulates",
+      "lbl" : "regulates",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT",
+      "meta" : {
+        "definition" : {
+          "val" : "C modulates E — direction may be positive or negative; use for bidirectional or unclear sign."
+        },
+        "xrefs" : [ {
+          "val" : "biolink:regulates"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+          "val" : "0.0"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_sign",
+          "val" : "variable"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/RO_0002404",
+      "type" : "PROPERTY",
+      "propertyType" : "OBJECT"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Agency",
+      "lbl" : "agency / action causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "C causes E if bringing about C would be an effective means for a free agent to bring about E. Von Wright (1971), Menzies & Price (1993). Important for management and restoration prescriptions. Corresponds to Illari & Russo Ch. 17."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "complementary"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper frame the C→E relationship explicitly in terms of what a manager, practitioner, or policy maker can do to achieve E? Look for prescriptive or recommendation language — what we should do, can do, or ought to do."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Can an agent bring about E by doing C?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "management_trials, adaptive_management, practice_evidence, restoration_study"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "managers can achieve Y by doing X; restoration prescription; we can restore; recommended intervention; adaptive management; by applying; to achieve Y, do X; effective management tool; conservation strategy; restoration protocol"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Capacity",
+      "lbl" : "capacity / dispositional causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Real powers or dispositions inherent in things. Cartwright (1989) Nature's Capacities. Mumford & Anjum (2011) dispositional theory: causation as dispositions tending towards effects, never guaranteeing them. Context-dependence of whether capacities are exercised. Corresponds to Illari & Russo Ch. 14."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "complementary"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper attribute a stable inherent property or power to C that, when conditions permit, tends to produce E? Look for functional trait language or capability descriptions rather than observed outcomes."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Does C have the power, capacity, or disposition to produce E?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "theoretical, trait_measurement, functional_ecology, trait_based_study"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "capacity to; disposition to; potential to; tendency to; has a propensity to; ability to recolonize; competitive ability; dispersal capacity; drought tolerance; functional trait; trait-mediated; power to; capability of; tends to"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "mechanism"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_CaseStudy",
+      "lbl" : "case study",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Single case study or natural history observation. Low generalizability; supports token-causal claims."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0007672"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Counterfactual",
+      "lbl" : "counterfactual causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Had C not occurred, E would not have occurred. Lewis (1973), revised as influence theory. Operationalized by potential outcomes / Rubin causal model. Corresponds to Illari & Russo Ch. 9."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "difference_making"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper reason about what would have happened in the absence of C? Look for control groups, counterfactual language, or removal experiments."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Would E have occurred without C?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "experimental, potential_outcomes, control_group, natural_experiment"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "without X; in the absence of; had [C] not occurred; would not have; if X had not occurred; removal language; compared to control plots; counterfactual; potential outcomes"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_INUSComponent",
+      "lbl" : "INUS component causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "C is an Insufficient but Necessary part of an Unnecessary but Sufficient condition. Mackie (1965). Rothman's sufficient-component cause model in epidemiology. Corresponds to Illari & Russo Ch. 4."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "complementary"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper describe C as one of several factors that together produce E, where C alone is not enough but is required within that combination? Look for 'in combination with', 'multifactorial', 'synergistic with'."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Is C a necessary component of a sufficient cause constellation?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "multifactorial_analysis, interaction_studies, sufficient_component_cause_model"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "contributing factor; one of several causes; component cause; in combination with; multifactorial; necessary but not sufficient; co-occurs with [other stressor]; interacts with; compounding factor; cumulative effect"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_IndigenousKnowledge",
+      "lbl" : "Indigenous / traditional ecological knowledge",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Traditional ecological knowledge or Indigenous knowledge systems."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "both"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_InformationTransmission",
+      "lbl" : "information transmission causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Causal production as transfer of information between system states. Collier (1999), Illari (2011). Generalizes beyond physics; handles absences. Corresponds to Illari & Russo Ch. 13."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "production"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper track a biological signal, biomarker, or environmental cue that carries information about C to produce E? Less common in ecology but relevant for biomarker studies, epigenetics, or chemical signalling."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "What information is transmitted from C to E?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "biomarker_tracking, signal_tracing, omics, chemical_ecology"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "signal; information channel; biomarker pathway; contaminant tracing; gene expression cascade; environmental signal; chemical cue; olfactory signal; epigenetic marker; biomarker of exposure"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "mechanism"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Interventionist",
+      "lbl" : "interventionist causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "There exists an intervention on C that changes E or its probability distribution. Woodward (2003): invariant generalizations stable under intervention. Pearl do-calculus. Corresponds to Illari & Russo Ch. 10 (manipulation and invariance)."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "difference_making"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper report results of deliberate manipulation of C (treatment vs. control)? Or does it claim the C→E relationship holds stably across different conditions?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Does intervening on C change E? Is the relationship invariant across contexts?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "experimental, quasi_experimental, randomized_field_trial, natural_experiment"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "experimental manipulation of; removal led to; treatment resulted in; randomized trial showed; controlled experiment demonstrated; invariant under; robust to; holds across conditions; do(X); intervention on; stable relationship; replicable across sites"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Mechanistic",
+      "lbl" : "mechanistic causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Entities and activities organized to produce the phenomenon. Machamer-Darden-Craver (2000), Illari & Williamson (2012) consensus definition. Dominant in biology and ecology. Corresponds to Illari & Russo Ch. 12."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "production"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper describe a step-by-step biological or ecological process by which C brings about E? Look for named pathways, trophic cascades, or mechanistic explanations that identify intermediate actors and their activities."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "What entities and activities produce E from C?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "mechanistic_study, process_tracing, lab_experiment, field_experiment"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "the mechanism by which; pathway from X to Y; exerts its effect via; step-by-step process; trophic cascade; mediated by; through the action of; downstream effect; upstream regulator; mechanistic basis"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "mechanism"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_MechanisticStudy",
+      "lbl" : "mechanistic study",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Laboratory or field study that dissects the mechanism linking C to E (pathway tracing, process study, manipulative process experiment)."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0000080"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "mechanism"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_MetaAnalysis",
+      "lbl" : "meta-analysis",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Quantitative synthesis of effect sizes across multiple independent studies. Supports regularity, probabilistic, and variation accounts. Strongest for claiming generalizability."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0006153"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "both"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ModelingSimulation",
+      "lbl" : "modeling / simulation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Computational model, simulation, or theoretical prediction. Supports mechanistic and variation accounts depending on model type."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0007632"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "mechanism"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_NaturalExperiment",
+      "lbl" : "natural experiment",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Natural experiment or exogenous shock exploiting variation not under researcher control (e.g., volcanic eruption, dam removal, policy change)."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0006056"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ObservationalCrossSectional",
+      "lbl" : "observational cross-sectional study",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Cross-sectional observational study or single-time survey. Weakest for causal inference; supports probabilistic and variation accounts."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0001655"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_ObservationalLongitudinal",
+      "lbl" : "observational longitudinal study",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Longitudinal observational study following units through time (cohort, panel, repeated measures). Supports variation and probabilistic accounts."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0000108"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_PractitionerExperience",
+      "lbl" : "practitioner experience",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Practitioner or land manager field experience. Supports agency account."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Probabilistic",
+      "lbl" : "probabilistic causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "C raises the probability of E, conditioned on background factors. Reichenbach, Suppes, Eells. Operationalized by relative risks, odds ratios, and conditional probabilities. Corresponds to Illari & Russo Ch. 8."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "difference_making"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper report that the chance, risk, or odds of E is higher when C is present?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Does C raise the probability of E?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "epidemiological, statistical, observational, RR/OR/HR studies"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "increases the risk of; risk factor for; associated with [+ p-value or OR]; probability; odds ratio; relative risk; hazard ratio; P(E|C) > P(E|¬C)"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Process",
+      "lbl" : "process causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Causal processes are spatiotemporal entities transmitting conserved quantities. Salmon mark-transmission theory; Dowe conserved quantity theory. Strongest in physics; limited but present in ecology (nutrient flows, energy transfer). Corresponds to Illari & Russo Ch. 11."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "production"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper track the physical movement or transfer of a conserved quantity (energy, matter, nutrients, water, sediment) from C to E along a spatiotemporal path?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "What conserved quantity is transmitted from C to E?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "physical_measurement, tracer_studies, flux_measurement, mass_balance"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "energy transfer; material flow; physical transmission; nutrient transport; water flow; sediment transport; carbon flux; nutrient cycling; mass balance; isotopic tracer; flow rate"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "mechanism"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_QuasiExperiment",
+      "lbl" : "quasi-experiment",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Quasi-experimental design: BACI (before-after-control-impact), difference-in-differences, regression discontinuity."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0001230"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_RandomizedExperiment",
+      "lbl" : "randomized experiment",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Randomized controlled trial or randomized field experiment. Highest evidence for interventionist and counterfactual accounts. Satisfies the manipulation limb."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0000006"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Regularity",
+      "lbl" : "regularity causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Constant conjunction between event types. Hume, Mill, neo-Humean accounts. Causation as repeated, regular succession across observations. Corresponds to Illari & Russo Ch. 15."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "complementary"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper report a consistent, repeated pattern across multiple studies, sites, or time points — without necessarily explaining the mechanism? Look for meta-analytic summaries or sweeping generalizations across datasets."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Does C-type always or usually precede E-type across repeated observations?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "repeated_observation, survey, monitoring, meta_analysis, systematic_review"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "wherever X appears Y follows; consistently observed; invariably accompanies; universal pattern; law-like; across all studies reviewed; general pattern; synthesis shows; meta-analysis confirms"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_StructuralEquationModel",
+      "lbl" : "structural equation model / path analysis",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Structural equation model or path analysis quantifying co-variation patterns among variables. Primary operationalization of Russo's variation account."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0001560"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_SystematicReview",
+      "lbl" : "systematic review",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Systematic review (qualitative or quantitative, with or without meta-analysis). Supports regularity account; may contribute to mosaic completeness."
+        },
+        "xrefs" : [ {
+          "val" : "ECO:0006152"
+        } ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "both"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_Variation",
+      "lbl" : "variation causation",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Causation as systematic co-variation between values of variables across cases or units. Russo's variation account (2009): C causes E when variations in C are systematically tracked by variations in E, measured across a population or sample. Operationalized by regression coefficients, path coefficients, and structural equation models. Distinct from probabilistic causality in that it focuses on the functional relationship between variable values, not just probability-raising. Corresponds to Illari & Russo Ch. 16."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+          "val" : "difference_making"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+          "val" : "Does the paper use regression, SEM, or path analysis to show that changes in C correspond to changes in E across multiple sites, plots, or time points? Look for beta coefficients, path coefficients, or R² values."
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+          "val" : "Do variations in C systematically track variations in E across observations?"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+          "val" : "structural_equation_model, path_analysis, regression, mixed_model, longitudinal"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+          "val" : "path coefficient; regression coefficient; structural equation model; SEM; variance explained; path analysis; β = ; R² = ; standardized coefficient; effect of X on Y controlling for; mediation analysis; mixed-effects model; fixed effect of; random slope"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+          "val" : "correlation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_reversibility",
+      "lbl" : "reversibility",
+      "type" : "INDIVIDUAL",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether removing C reverses E. Central to restoration ecology: reversible = recovery possible; irreversible = permanent change; hysteresis = recovery follows different trajectory than degradation. Informs agency account (can managers undo the effect?)."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "ReversibilityEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.reversibility"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 17; Scheffer et al. (2001) alternative stable states"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_accountFamily",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_annotatorTest",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_canonicalQuestion",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_contributing_sole",
+      "lbl" : "contributing vs. sole cause",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether C is presented as the only cause of E (sole) or as one of several contributing factors (contributing). Most ecological causes are contributing. Closely related to INUS component account."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "ContributingSoleEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.contributing_sole"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 4; Mackie (1965)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_determinism",
+      "lbl" : "determinism",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether C invariably produces E (deterministic) or merely raises its probability (probabilistic). Most ecological causation is probabilistic."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "DeterminismEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.determinism"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 8"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_direction",
+      "lbl" : "direction / asymmetry",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether the causal relationship is asymmetric (C causes E but E does not cause C). Direction status: asserted, uncertain, bidirectional, not_addressed. Evidence: experimental, temporal_precedence, theoretical, structural_model."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "DirectionAnnotation"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.direction"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Chs. 9-10; Pearl (2000)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_evidenceAffinity",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_fcmDefaultWeight",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_linguisticCues",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_mediation",
+      "lbl" : "mediation",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether a mediating pathway M is identified between C and E (C→M→E). Mediator node IDs and pathway description are sub-fields."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "MediationAnnotation"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.mediation"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 5; Levels of causation"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_moderation",
+      "lbl" : "moderation / effect modification",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether a third variable Z modifies the C→E relationship without being on the causal pathway. Interaction types: synergistic, antagonistic, qualitative, quantitative."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "ModerationAnnotation"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.moderation"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 14; Cartwright (1989)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_necessity",
+      "lbl" : "necessity",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether C is necessary for E — E would not occur without C. Explicitly asserted, implicitly assumed, denied, or not addressed."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "FeatureAssertionEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.necessity"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 4; Lewis (1973)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_proportionality",
+      "lbl" : "proportionality",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether the magnitude of E is proportional to the magnitude of C (dose-response relationship). Related to Bradford Hill's 'biological gradient'. Supports both probabilistic and variation accounts."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "FeatureAssertionEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.proportionality"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 8; Bradford Hill (1965)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_proximate_distal",
+      "lbl" : "proximate / distal",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether C is a proximate (immediate, direct trigger) or distal (upstream, root) cause of E. Key for restoration ecology where practitioners need to target the right level of intervention."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "ProximateDistalEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.proximate_distal"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 5"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_range",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_schemaMapping",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_sign",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_specificity",
+      "lbl" : "specificity",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether the causal relationship is specific — C causes E but not other effects, and E is not caused by other factors. Bradford Hill 'specificity' viewpoint. Rarely holds strictly in ecology."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "FeatureAssertionEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.specificity"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 8; Bradford Hill (1965)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_stability",
+      "lbl" : "stability / consistency",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether the C→E relationship is stable across different contexts, populations, ecosystems, or time periods. Bradford Hill 'consistency' and 'coherence' viewpoints. Closely related to Woodward's invariance."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "FeatureAssertionEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.stability"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Chs. 10, 15; Woodward (2003)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_strength",
+      "lbl" : "effect strength",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Effect size, magnitude, or dose-response characterization. Can be quantitative (RR=2.0, β=0.42, d=0.8) or qualitative (strong/moderate/weak). Bradford Hill 'strength' and 'biological gradient' viewpoints."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "StrengthAnnotation"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.strength"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 8; Bradford Hill (1965)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_sufficiency",
+      "lbl" : "sufficiency",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether C is sufficient for E — C alone guarantees E. Rarely claimed in ecology; usually C is only contributing."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "FeatureAssertionEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.sufficiency"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 4; Mackie (1965)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_temporal_ordering",
+      "lbl" : "temporal ordering",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether C is stated to precede E in time. Bradford Hill's 'temporality' viewpoint — the only inarguable one."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "FeatureAssertionEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.temporal_ordering"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 5; Bradford Hill (1965)"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/CAMO_token_or_type",
+      "lbl" : "token or type",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION",
+      "meta" : {
+        "definition" : {
+          "val" : "Whether the claim is singular (token: this specific event caused this specific outcome) or general (type: C-type causes E-type across instances)."
+        },
+        "basicPropertyValues" : [ {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_range",
+          "val" : "TokenTypeEnum"
+        }, {
+          "pred" : "http://purl.obolibrary.org/obo/CAMO_schemaField",
+          "val" : "CausalEdge.token_or_type"
+        }, {
+          "pred" : "http://purl.org/dc/terms/source",
+          "val" : "Illari & Russo (2014) Ch. 5"
+        } ]
+      }
+    }, {
+      "id" : "http://purl.obolibrary.org/obo/IAO_0000115",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/description",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/license",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/source",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://purl.org/dc/terms/title",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://www.geneontology.org/formats/oboInOwl#hasDbXref",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    } ],
+    "edges" : [ {
+      "sub" : "http://purl.obolibrary.org/obo/BFO_0000023",
+      "pred" : "is_a",
+      "obj" : "http://www.w3.org/2002/07/owl#Thing"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_CausalRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/BFO_0000023"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_CauseRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CausalRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_ComplementaryAccount",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_PhilosophicalAccount"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_ConfounderRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CausalRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_DifferenceMakingAccount",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_PhilosophicalAccount"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_DistalCauseRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CauseRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_EffectRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CausalRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_MediatorRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CausalRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_ModeratorRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CausalRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_PhilosophicalAccount",
+      "pred" : "is_a",
+      "obj" : "http://www.w3.org/2002/07/owl#Thing"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_ProductionAccount",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_PhilosophicalAccount"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_ProximateCauseRole",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_CauseRole"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_associated_with",
+      "pred" : "subPropertyOf",
+      "obj" : "http://www.w3.org/2002/07/owl#topObjectProperty"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_causal_relation",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/RO_0002404"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_causes",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_causal_relation"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_contributes_to",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_causal_relation"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_correlated_with",
+      "pred" : "subPropertyOf",
+      "obj" : "http://www.w3.org/2002/07/owl#topObjectProperty"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_disrupts",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_causal_relation"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_enables",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_causal_relation"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_mediates",
+      "pred" : "subPropertyOf",
+      "obj" : "http://www.w3.org/2002/07/owl#topObjectProperty"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_moderates",
+      "pred" : "subPropertyOf",
+      "obj" : "http://www.w3.org/2002/07/owl#topObjectProperty"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_negatively_regulates",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_regulates"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_positively_regulates",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_regulates"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_prevents",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_causal_relation"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/CAMO_regulates",
+      "pred" : "subPropertyOf",
+      "obj" : "http://purl.obolibrary.org/obo/CAMO_causal_relation"
+    } ]
+  } ]
+}

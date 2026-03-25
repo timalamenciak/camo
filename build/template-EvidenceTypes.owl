@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.w3.org/2002/07/owl"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
+    <Ontology/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/CAMO_rwEvidenceObject"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000115 -->
+
+    <AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115"/>
+    
+
+
+    <!-- http://www.geneontology.org/formats/oboInOwl#hasDbXref -->
+
+    <AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_CaseStudy -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_CaseStudy">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Single case study or natural history observation. Low generalizability; supports token-causal claims.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0007672</oboInOwl:hasDbXref>
+        <rdfs:label>case study</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_IndigenousKnowledge -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_IndigenousKnowledge">
+        <obo:CAMO_rwEvidenceObject>both</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Traditional ecological knowledge or Indigenous knowledge systems.</obo:IAO_0000115>
+        <rdfs:label>Indigenous / traditional ecological knowledge</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_MechanisticStudy -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_MechanisticStudy">
+        <obo:CAMO_rwEvidenceObject>mechanism</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Laboratory or field study that dissects the mechanism linking C to E (pathway tracing, process study, manipulative process experiment).</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0000080</oboInOwl:hasDbXref>
+        <rdfs:label>mechanistic study</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_MetaAnalysis -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_MetaAnalysis">
+        <obo:CAMO_rwEvidenceObject>both</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Quantitative synthesis of effect sizes across multiple independent studies. Supports regularity, probabilistic, and variation accounts. Strongest for claiming generalizability.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0006153</oboInOwl:hasDbXref>
+        <rdfs:label>meta-analysis</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_ModelingSimulation -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_ModelingSimulation">
+        <obo:CAMO_rwEvidenceObject>mechanism</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Computational model, simulation, or theoretical prediction. Supports mechanistic and variation accounts depending on model type.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0007632</oboInOwl:hasDbXref>
+        <rdfs:label>modeling / simulation</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_NaturalExperiment -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_NaturalExperiment">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Natural experiment or exogenous shock exploiting variation not under researcher control (e.g., volcanic eruption, dam removal, policy change).</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0006056</oboInOwl:hasDbXref>
+        <rdfs:label>natural experiment</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_ObservationalCrossSectional -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_ObservationalCrossSectional">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Cross-sectional observational study or single-time survey. Weakest for causal inference; supports probabilistic and variation accounts.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0001655</oboInOwl:hasDbXref>
+        <rdfs:label>observational cross-sectional study</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_ObservationalLongitudinal -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_ObservationalLongitudinal">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Longitudinal observational study following units through time (cohort, panel, repeated measures). Supports variation and probabilistic accounts.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0000108</oboInOwl:hasDbXref>
+        <rdfs:label>observational longitudinal study</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_PractitionerExperience -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_PractitionerExperience">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Practitioner or land manager field experience. Supports agency account.</obo:IAO_0000115>
+        <rdfs:label>practitioner experience</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_QuasiExperiment -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_QuasiExperiment">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Quasi-experimental design: BACI (before-after-control-impact), difference-in-differences, regression discontinuity.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0001230</oboInOwl:hasDbXref>
+        <rdfs:label>quasi-experiment</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_RandomizedExperiment -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_RandomizedExperiment">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Randomized controlled trial or randomized field experiment. Highest evidence for interventionist and counterfactual accounts. Satisfies the manipulation limb.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0000006</oboInOwl:hasDbXref>
+        <rdfs:label>randomized experiment</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_StructuralEquationModel -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_StructuralEquationModel">
+        <obo:CAMO_rwEvidenceObject>correlation</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Structural equation model or path analysis quantifying co-variation patterns among variables. Primary operationalization of Russo&apos;s variation account.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0001560</oboInOwl:hasDbXref>
+        <rdfs:label>structural equation model / path analysis</rdfs:label>
+    </NamedIndividual>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CAMO_SystematicReview -->
+
+    <NamedIndividual rdf:about="http://purl.obolibrary.org/obo/CAMO_SystematicReview">
+        <obo:CAMO_rwEvidenceObject>both</obo:CAMO_rwEvidenceObject>
+        <obo:IAO_0000115>Systematic review (qualitative or quantitative, with or without meta-analysis). Supports regularity account; may contribute to mosaic completeness.</obo:IAO_0000115>
+        <oboInOwl:hasDbXref>ECO:0006152</oboInOwl:hasDbXref>
+        <rdfs:label>systematic review</rdfs:label>
+    </NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+

@@ -1,0 +1,15 @@
+ID	Type	Label	Definition	ECO Mapping	RW Evidence Object
+ID	TYPE	A rdfs:label	A IAO:0000115	A oboInOwl:hasDbXref	A camo:rwEvidenceObject
+camo:RandomizedExperiment	owl:NamedIndividual	randomized experiment	Randomized controlled trial or randomized field experiment. Highest evidence for interventionist and counterfactual accounts. Satisfies the manipulation limb.	ECO:0000006	correlation
+camo:NaturalExperiment	owl:NamedIndividual	natural experiment	Natural experiment or exogenous shock exploiting variation not under researcher control (e.g., volcanic eruption, dam removal, policy change).	ECO:0006056	correlation
+camo:QuasiExperiment	owl:NamedIndividual	quasi-experiment	Quasi-experimental design: BACI (before-after-control-impact), difference-in-differences, regression discontinuity.	ECO:0001230	correlation
+camo:ObservationalLongitudinal	owl:NamedIndividual	observational longitudinal study	Longitudinal observational study following units through time (cohort, panel, repeated measures). Supports variation and probabilistic accounts.	ECO:0000108	correlation
+camo:ObservationalCrossSectional	owl:NamedIndividual	observational cross-sectional study	Cross-sectional observational study or single-time survey. Weakest for causal inference; supports probabilistic and variation accounts.	ECO:0001655	correlation
+camo:MechanisticStudy	owl:NamedIndividual	mechanistic study	Laboratory or field study that dissects the mechanism linking C to E (pathway tracing, process study, manipulative process experiment).	ECO:0000080	mechanism
+camo:MetaAnalysis	owl:NamedIndividual	meta-analysis	Quantitative synthesis of effect sizes across multiple independent studies. Supports regularity, probabilistic, and variation accounts. Strongest for claiming generalizability.	ECO:0006153	both
+camo:SystematicReview	owl:NamedIndividual	systematic review	Systematic review (qualitative or quantitative, with or without meta-analysis). Supports regularity account; may contribute to mosaic completeness.	ECO:0006152	both
+camo:ModelingSimulation	owl:NamedIndividual	modeling / simulation	Computational model, simulation, or theoretical prediction. Supports mechanistic and variation accounts depending on model type.	ECO:0007632	mechanism
+camo:StructuralEquationModel	owl:NamedIndividual	structural equation model / path analysis	Structural equation model or path analysis quantifying co-variation patterns among variables. Primary operationalization of Russo's variation account.	ECO:0001560	correlation
+camo:CaseStudy	owl:NamedIndividual	case study	Single case study or natural history observation. Low generalizability; supports token-causal claims.	ECO:0007672	correlation
+camo:IndigenousKnowledge	owl:NamedIndividual	Indigenous / traditional ecological knowledge	Traditional ecological knowledge or Indigenous knowledge systems.		both
+camo:PractitionerExperience	owl:NamedIndividual	practitioner experience	Practitioner or land manager field experience. Supports agency account.		correlation

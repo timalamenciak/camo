@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal mosaic ontology</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f1f5f9;--sb:#fff;--pri:#2563eb;--pril:#eff6ff;
+  --txt:#0f172a;--mut:#64748b;--bdr:#e2e8f0;--card:#fff;
+  --hi:#fef9c3;--hib:#eab308;--tag:#eff6ff;--tagt:#1d4ed8;
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--txt);background:var(--bg);font-size:15px;line-height:1.6}
+#app{display:flex;height:100vh;overflow:hidden}
+#sb{width:280px;flex-shrink:0;background:var(--sb);border-right:1px solid var(--bdr);
+  display:flex;flex-direction:column;overflow:hidden}
+#main{flex:1;overflow-y:auto;padding:32px 36px}
+#sh{padding:16px 14px 12px;border-bottom:1px solid var(--bdr)}
+#sh h2{font-size:14px;font-weight:700;color:var(--pri);line-height:1.3}
+#sh p{font-size:12px;color:var(--mut);margin-top:3px}
+#ss{padding:10px 12px;border-bottom:1px solid var(--bdr)}
+#sq{width:100%;padding:7px 12px;border:1px solid var(--bdr);border-radius:6px;font-size:13px;outline:none}
+#sq:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+#sc{font-size:11px;color:var(--mut);margin-top:5px;min-height:14px}
+#tr{flex:1;overflow-y:auto;padding:6px 0;font-size:13px}
+.tn{display:block}
+.ti{display:flex;align-items:center;padding:4px 10px;cursor:pointer;color:var(--txt);
+  text-decoration:none;gap:4px;border-radius:4px;transition:background .1s}
+.ti:hover{background:var(--bg)}
+.ti.act{background:var(--pril);color:var(--pri);font-weight:600}
+.ti.dim{opacity:.3}
+.tt{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:9px;color:var(--mut);flex-shrink:0;transition:transform .15s;user-select:none}
+.tt.op{transform:rotate(90deg)}
+.tl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp{flex-shrink:0;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 5px;border-radius:999px;border:1px solid transparent}
+.tp-cls{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.tp-obj{background:#dcfce7;color:#15803d;border-color:#86efac}
+.tp-ann{background:#fef3c7;color:#b45309;border-color:#fcd34d}
+.tp-inst{background:#fce7f3;color:#be185d;border-color:#f9a8d4}
+.tch{padding-left:14px}.tch.cl{display:none}
+.ph{margin-bottom:24px}
+.ph h1{font-size:26px;font-weight:800;line-height:1.2}
+.ph p{color:var(--mut);margin-top:6px}
+.met{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
+.met a{color:var(--mut);text-decoration:none}.met a:hover{color:var(--pri)}
+#intro{background:var(--card);border:1px solid var(--bdr);border-radius:10px;
+  margin-bottom:24px;overflow:hidden}
+#intro summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--pri);
+  list-style:none;padding:14px 20px;display:flex;align-items:center;gap:8px}
+#intro summary::-webkit-details-marker{display:none}
+#intro[open] summary{border-bottom:1px solid var(--bdr)}
+.itg{font-size:10px;transition:transform .2s}
+#intro[open] .itg{transform:rotate(90deg)}
+.ib{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ic{background:var(--bg);border-radius:8px;padding:16px}
+.ic h3{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--pri)}
+.ic p{font-size:13px;color:var(--mut);line-height:1.5}
+.ic code{background:rgba(37,99,235,.08);padding:1px 5px;border-radius:3px;font-size:12px}
+#tc{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;
+  padding:20px 24px;scroll-margin-top:20px;
+  transition:border-color .3s,box-shadow .3s,background .3s}
+.card.on{border-color:var(--hib);box-shadow:0 0 0 4px rgba(234,179,8,.12);background:var(--hi)}
+.card.hid{display:none}
+.curie{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--pri);
+  background:var(--tag);padding:2px 8px;border-radius:4px;display:inline-block;
+  margin-bottom:8px;font-weight:600}
+.etype{display:inline-block;background:#ecfeff;color:#0f766e;font-size:10px;font-weight:700;
+  padding:2px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;
+  margin-left:8px;vertical-align:middle}
+.dep{display:inline-block;background:#fef2f2;color:#dc2626;font-size:10px;font-weight:700;
+  padding:2px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em;
+  margin-left:8px;vertical-align:middle}
+.clb{font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.df{margin-bottom:10px;line-height:1.65}.df em{color:var(--mut);font-style:normal;font-size:13px}
+.cs{margin-top:12px}
+.csl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--mut);margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;background:var(--tag);color:var(--tagt);padding:3px 10px;border-radius:12px;
+  cursor:pointer;text-decoration:none;transition:background .1s}
+.tag:hover{background:#dbeafe}
+.ssc{font-size:10px;color:var(--mut);margin-left:4px;font-weight:600}
+.cmt{font-size:13px;color:var(--mut);font-style:italic;margin-top:10px;
+  border-left:3px solid var(--bdr);padding-left:12px;line-height:1.5}
+.nr{text-align:center;padding:64px 24px;color:var(--mut)}
+@media(max-width:680px){
+  #app{flex-direction:column;height:auto;overflow:auto}
+  #sb{width:100%;height:auto;border-right:none;border-bottom:1px solid var(--bdr)}
+  #tr{max-height:200px}
+  #main{overflow-y:unset;padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="sb">
+  <div id="sh"><h2 id="st"></h2><p id="sd"></p></div>
+  <div id="ss">
+    <input id="sq" type="search" placeholder="Search ontology items, definitions…" autocomplete="off" spellcheck="false">
+    <div id="sc"></div>
+  </div>
+  <nav id="tr" aria-label="Ontology hierarchy"></nav>
+</aside>
+<main id="main">
+  <div class="ph">
+    <h1 id="pt"></h1>
+    <p id="pd"></p>
+    <div class="met" id="pm"></div>
+  </div>
+  <details id="intro" open>
+    <summary>
+      <span class="itg">&#9654;</span>&nbsp;What is an ontology?&nbsp;<span style="font-weight:400;color:var(--mut);font-size:13px">(click to collapse)</span>
+    </summary>
+    <div class="ib">
+      <div class="ic">
+        <h3>&#128218; What is an ontology?</h3>
+        <p>A structured vocabulary &mdash; a shared dictionary where every term has a unique ID, a precise definition, and a place in a hierarchy. Think of it as a formal, machine-readable glossary for a subject area.</p>
+      </div>
+      <div class="ic">
+        <h3>&#128292; Terms &amp; definitions</h3>
+        <p>Each <strong>term</strong> has a unique identifier (like <code>ELMO:0000123</code>), a human-readable label, and a precise definition so that everyone using the ontology means exactly the same thing.</p>
+      </div>
+      <div class="ic">
+        <h3>&#127795; Hierarchy (is&nbsp;a)</h3>
+        <p>Terms are linked by <strong>is&nbsp;a</strong> relationships. If &ldquo;cat&rdquo; <em>is&nbsp;a</em> &ldquo;mammal&rdquo;, everything true of mammals is also true of cats. The tree on the left shows this structure.</p>
+      </div>
+      <div class="ic">
+        <h3>&#128279; Stable identifiers</h3>
+        <p>Every term has a permanent ID (a PURL). Even if the label changes, the ID stays constant &mdash; so software and databases can reliably reference the same concept forever.</p>
+      </div>
+      <div class="ic">
+        <h3>&#128269; Using this page</h3>
+        <p>Use the <strong>search box</strong> to find terms by name or definition. Click a term in the tree to jump to it. Link directly to any term using its anchor, e.g. <code>#ELMO_0000123</code>.</p>
+      </div>
+      <div class="ic">
+        <h3>&#128193; Synonyms</h3>
+        <p>Terms can have <strong>synonyms</strong>: <em>exact</em> synonyms are fully interchangeable with the label; <em>broad</em> synonyms are more general; <em>narrow</em> synonyms are more specific.</p>
+      </div>
+      <div class="ic">
+        <h3>&#127991; Entity Types</h3>
+        <p><strong>Classes</strong> are categories of things, <strong>object properties</strong> link one thing to another, <strong>annotation properties</strong> add metadata like notes or labels, and <strong>named individuals</strong> are specific instances. The pills in the sidebar show which kind of ontology item you are looking at.</p>
+      </div>
+    </div>
+  </details>
+  <div id="tc"></div>
+  <div class="nr" id="nr" style="display:none">No ontology items match your search.</div>
+</main>
+</div>
+<script>
+const TERMS=[{"id": "CAMO:CausalRole", "anchor": "CAMO_CausalRole", "name": "Causal Role", "type": "class", "definition": "A role played by an entity in a causal structure. Subclass of BFO:0000023 (role). Nodes in the causal graph bear causal roles relative to a specific causal claim.", "synonyms": [], "parents": ["BFO:0000023"], "comment": "", "deprecated": false}, {"id": "CAMO:CauseRole", "anchor": "CAMO_CauseRole", "name": "Cause Role", "type": "class", "definition": "The role borne by an entity that produces or makes a difference to the effect. Corresponds to the subject position in a CausalEdge.", "synonyms": [], "parents": ["CAMO:CausalRole"], "comment": "", "deprecated": false}, {"id": "CAMO:ComplementaryAccount", "anchor": "CAMO_ComplementaryAccount", "name": "Complementary Account", "type": "class", "definition": "Structural and metaphysical accounts that complement the difference-making / production distinction. Includes INUS/necessary-sufficient components, capacities/dispositions, regularity, and agency accounts. These accounts do not fit neatly into either family but add important nuance to causal claims.", "synonyms": [], "parents": ["CAMO:PhilosophicalAccount"], "comment": "", "deprecated": false}, {"id": "CAMO:ConfounderRole", "anchor": "CAMO_ConfounderRole", "name": "Confounder Role", "type": "class", "definition": "The role borne by a variable that is a common cause of both C and E, creating a spurious association between them if uncontrolled. Evidence that confounders have been controlled is relevant to the interventionist and counterfactual accounts.", "synonyms": [], "parents": ["CAMO:CausalRole"], "comment": "", "deprecated": false}, {"id": "CAMO:DifferenceMakingAccount", "anchor": "CAMO_DifferenceMakingAccount", "name": "Difference-Making Account", "type": "class", "definition": "Accounts asking WHETHER C makes a difference to E. Includes probabilistic, counterfactual, interventionist, and variation accounts. Evidence from difference-making supports the correlation limb of the Russo-Williamson Thesis.", "synonyms": [], "parents": ["CAMO:PhilosophicalAccount"], "comment": "", "deprecated": false}, {"id": "CAMO:DistalCauseRole", "anchor": "CAMO_DistalCauseRole", "name": "Distal Cause Role", "type": "class", "definition": "The role borne by an upstream or root cause that produces the effect through one or more intermediate causes. Corresponds to proximate_distal: distal in CausalEdge.", "synonyms": [], "parents": ["CAMO:CauseRole"], "comment": "", "deprecated": false}, {"id": "CAMO:EffectRole", "anchor": "CAMO_EffectRole", "name": "Effect Role", "type": "class", "definition": "The role borne by an entity that is produced or made different by the cause. Corresponds to the object position in a CausalEdge.", "synonyms": [], "parents": ["CAMO:CausalRole"], "comment": "", "deprecated": false}, {"id": "CAMO:MediatorRole", "anchor": "CAMO_MediatorRole", "name": "Mediator Role", "type": "class", "definition": "The role borne by an entity that lies on the causal pathway between cause and effect: C → M → E. Mediators are intermediate causes. Distinguished from moderators, which modify the strength or direction of the C→E relationship without being on the pathway. Annotated via MediationAnnotation.mediator_node_ids in the schema.", "synonyms": [], "parents": ["CAMO:CausalRole"], "comment": "", "deprecated": false}, {"id": "CAMO:ModeratorRole", "anchor": "CAMO_ModeratorRole", "name": "Moderator Role", "type": "class", "definition": "The role borne by a third variable Z that modifies the strength or direction of the C→E relationship without lying on the causal pathway. Also called 'effect modifier' or 'interaction variable'. Distinguished from mediators. Annotated via ModerationAnnotation.moderator_node_ids in the schema.", "synonyms": [], "parents": ["CAMO:CausalRole"], "comment": "", "deprecated": false}, {"id": "CAMO:PhilosophicalAccount", "anchor": "CAMO_PhilosophicalAccount", "name": "Philosophical Account of Causation", "type": "class", "definition": "A philosophical account or theory of causation invoked by a causal claim, per Illari & Russo (2014). Each account offers a different lens on what it means for C to cause E. Accounts are not mutually exclusive; a single causal claim may invoke multiple accounts simultaneously (causal pluralism, Ch. 23).", "synonyms": [], "parents": [], "comment": "", "deprecated": false}, {"id": "CAMO:ProductionAccount", "anchor": "CAMO_ProductionAccount", "name": "Production Account", "type": "class", "definition": "Accounts asking HOW C brings about E — the causal mechanism or process. Includes mechanistic, process transmission, and information transmission accounts. Evidence from production accounts supports the mechanism limb of the Russo-Williamson Thesis.", "synonyms": [], "parents": ["CAMO:PhilosophicalAccount"], "comment": "", "deprecated": false}, {"id": "CAMO:ProximateCauseRole", "anchor": "CAMO_ProximateCauseRole", "name": "Proximate Cause Role", "type": "class", "definition": "The role borne by an immediate or direct cause — the last step before the effect. Corresponds to proximate_distal: proximate in CausalEdge.", "synonyms": [], "parents": ["CAMO:CauseRole"], "comment": "", "deprecated": false}, {"id": "CAMO:causes", "anchor": "CAMO_causes", "name": "causes", "type": "object property", "definition": "Direct positive causation: C produces E. Unhedged causal assertion.", "synonyms": [], "parents": ["http://purl.obolibrary.org/obo/CAMO_causal_relation"], "comment": "", "deprecated": false}, {"id": "CAMO:disrupts", "anchor": "CAMO_disrupts", "name": "disrupts", "type": "object property", "definition": "C degrades, suppresses, or disrupts E.", "synonyms": [], "parents": ["http://purl.obolibrary.org/obo/CAMO_causal_relation"], "comment": "", "deprecated": false}, {"id": "CAMO:enables", "anchor": "CAMO_enables", "name": "enables", "type": "object property", "definition": "C facilitates or promotes E but is not sufficient alone.", "synonyms": [], "parents": ["http://purl.obolibrary.org/obo/CAMO_causal_relation"], "comment": "", "deprecated": false}, {"id": "CAMO:mediates", "anchor": "CAMO_mediates", "name": "mediates", "type": "object property", "definition": "M is on the causal pathway between C and E. Not a subproperty of causal_relation (mediators are intermediate causes, not upstream causes of the final effect). Use with MediatorRole.", "synonyms": [], "parents": [], "comment": "", "deprecated": false}, {"id": "CAMO:moderates", "anchor": "CAMO_moderates", "name": "moderates", "type": "object property", "definition": "Z modifies the strength or direction of the C→E relationship without lying on the causal pathway. Use with ModeratorRole.", "synonyms": [], "parents": [], "comment": "", "deprecated": false}, {"id": "CAMO:prevents", "anchor": "CAMO_prevents", "name": "prevents", "type": "object property", "definition": "C inhibits, blocks, or reduces E. Negative causal relationship.", "synonyms": [], "parents": ["http://purl.obolibrary.org/obo/CAMO_causal_relation"], "comment": "", "deprecated": false}, {"id": "CAMO:regulates", "anchor": "CAMO_regulates", "name": "regulates", "type": "object property", "definition": "C modulates E — direction may be positive or negative; use for bidirectional or unclear sign.", "synonyms": [], "parents": ["http://purl.obolibrary.org/obo/CAMO_causal_relation"], "comment": "", "deprecated": false}, {"id": "http://purl.obolibrary.org/obo/CAMO_associated_with", "anchor": "http_//purl.obolibrary.org/obo/CAMO_associated_with", "name": "associated with", "type": "object property", "definition": "Statistical or observational association without causal commitment. NOT a subproperty of camo:causal_relation.", "synonyms": [], "parents": [], "comment": "", "deprecated": false}, {"id": "http://purl.obolibrary.org/obo/CAMO_causal_relation", "anchor": "http_//purl.obolibrary.org/obo/CAMO_causal_relation", "name": "causal relation", "type": "object property", "definition": "Root object property for all causal relationships in CAMO. All specific causal predicates are subproperties of this. SubProperty of RO:causally_upstream_of.", "synonyms": [], "parents": ["RO:0002404"], "comment": "", "deprecated": false}, {"id": "http://purl.obolibrary.org/obo/CAMO_contributes_to", "anchor": "http_//purl.obolibrary.org/obo/CAMO_contributes_to", "name": "contributes to", "type": "object property", "definition": "C is one of several contributing factors to E. Partial or INUS-type causation.", "synonyms": [], "parents": ["http://purl.obolibrary.org/obo/CAMO_causal_relation"], "comment": "", "deprecated": false}, {"id": "http://purl.obolibrary.org/obo/CAMO_correlated_with", "anchor": "http_//purl.obolibrary.org/obo/CAMO_correlated_with", "name": "correlated with", "type": "object property", "definition": "Statistical correlation without direction or causal commitment. NOT a subproperty of camo:causal_relation.", "synonyms": [], "parents": [], "comment": "", "deprecated": false}, {"id": "http://purl.obolibrary.org/obo/CAMO_negatively_regulates", "anchor": "http_//purl.obolibrary.org/obo/CAMO_negatively_regulates", "name": "negatively regulates", "type": "object property", "definition": "C downregulates or decreases E.", "synonyms": [], "parents": ["CAMO:regulates"], "comment": "", "deprecated": false}, {"id": "http://purl.obolibrary.org/obo/CAMO_positively_regulates", "anchor": "http_//purl.obolibrary.org/obo/CAMO_positively_regulates", "name": "positively regulates", "type": "object property", "definition": "C upregulates or increases E.", "synonyms": [], "parents": ["CAMO:regulates"], "comment": "", "deprecated": false}];
+const META={"title": "Causal mosaic ontology", "description": "Causal mosaic ontology. Release 2026-03-24.", "purlBase": "", "date": "2026-03-24", "licenseUrl": "https://creativecommons.org/licenses/by/4.0/", "includeIntro": true, "creator": "", "ontologyIri": "http://purl.obolibrary.org/obo/camo.owl", "homepage": "", "repository": ""};
+
+const $=id=>document.getElementById(id);
+$('pt').textContent=$('st').textContent=META.title||'Ontology Documentation';
+document.title=META.title||'Ontology Documentation';
+if(META.description){$('pd').textContent=$('sd').textContent=META.description;}
+if(!META.includeIntro){$('intro').style.display='none';}
+
+(function(){
+  const parts=[];
+  if(META.date) parts.push('Released '+META.date);
+  const n=TERMS.filter(t=>!t.deprecated).length;
+  parts.push(n+' item'+(n!==1?'s':''));
+  if(META.creator) parts.push(META.creator);
+  if(META.licenseUrl) parts.push('<a href="'+META.licenseUrl+'" target="_blank" rel="noopener">License</a>');
+  if(META.ontologyIri) parts.push('<a href="'+META.ontologyIri+'" target="_blank" rel="noopener">Download OWL</a>');
+  if(META.homepage) parts.push('<a href="'+META.homepage+'" target="_blank" rel="noopener">Homepage</a>');
+  if(META.repository) parts.push('<a href="'+META.repository+'" target="_blank" rel="noopener">Source</a>');
+  $('pm').innerHTML=parts.join(' &middot; ');
+})();
+
+const byId={},byAnchor={},childrenOf={},roots=[];
+TERMS.forEach(t=>{byId[t.id]=t;byAnchor[t.anchor]=t;});
+TERMS.forEach(t=>{
+  const hasKnown=t.parents.some(p=>byId[p]);
+  if(!hasKnown) roots.push(t.id);
+  t.parents.forEach(p=>{
+    if(!childrenOf[p]) childrenOf[p]=[];
+    childrenOf[p].push(t.id);
+  });
+});
+function sortIds(ids){
+  return ids.slice().sort(function(a,b){
+    var la=(byId[a]?byId[a].name:a).toLowerCase();
+    var lb=(byId[b]?byId[b].name:b).toLowerCase();
+    return la<lb?-1:la>lb?1:0;
+  });
+}
+
+var treeItems={};
+function buildTree(ids,container,depth){
+  sortIds(ids).forEach(function(id){
+    var t=byId[id]; if(!t) return;
+    var ch=childrenOf[id]||[];
+    var node=document.createElement('div'); node.className='tn';
+    var a=document.createElement('a'); a.className='ti';
+    a.href='#'+t.anchor; a.dataset.id=id;
+    a.style.paddingLeft=(10+depth*14)+'px';
+    treeItems[id]=a;
+    var tog=document.createElement('span');
+    tog.className='tt'+(ch.length?' op':'');
+    tog.textContent=ch.length?'\u25b6':'';
+    a.appendChild(tog);
+    var lbl=document.createElement('span'); lbl.className='tl';
+    lbl.textContent=t.name||t.id; a.appendChild(lbl);
+    if(t.type){
+      var pill=document.createElement('span');
+      var typeClass=(function(kind){
+        var classMap={
+          'class':'tp-cls',
+          'object property':'tp-obj',
+          'annotation property':'tp-ann',
+          'named individual':'tp-inst'
+        };
+        return classMap[kind]||'';
+      })(t.type);
+      pill.className='tp'+(typeClass?' '+typeClass:'');
+      pill.textContent=(function(kind){
+        var shortKinds={
+          'class':'class',
+          'object property':'obj',
+          'annotation property':'ann',
+          'named individual':'inst'
+        };
+        return shortKinds[kind]||kind;
+      })(t.type);
+      pill.title=t.type;
+      a.appendChild(pill);
+    }
+    node.appendChild(a);
+    if(ch.length){
+      var sub=document.createElement('div'); sub.className='tch';
+      buildTree(ch,sub,depth+1);
+      node.appendChild(sub);
+      tog.addEventListener('click',function(e){
+        e.preventDefault(); e.stopPropagation();
+        sub.classList.toggle('cl');
+        tog.classList.toggle('op');
+      });
+    }
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      history.pushState(null,'','#'+t.anchor);
+      activateTerm(t.anchor);
+    });
+    container.appendChild(node);
+  });
+}
+buildTree(roots,$('tr'),0);
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+var tc=$('tc');
+TERMS.forEach(function(t){
+  var card=document.createElement('div');
+  card.className='card'; card.id=t.anchor; card.dataset.tid=t.id;
+  card.dataset.search=[t.name,t.id,t.type,t.definition,t.comment,
+    t.synonyms.map(function(s){return s.text;}).join(' ')
+  ].join(' ').toLowerCase();
+
+  var h='<div class="curie">'+esc(t.id)+'</div>';
+  if(t.type) h+='<span class="etype">'+esc(t.type)+'</span>';
+  if(t.deprecated) h+='<span class="dep">deprecated</span>';
+  h+='<div class="clb">'+esc(t.name||'(no label)')+'</div>';
+  h+='<div class="df">'+(t.definition?esc(t.definition):'<em>No definition provided.</em>')+'</div>';
+
+  if(t.synonyms&&t.synonyms.length){
+    h+='<div class="cs"><div class="csl">Synonyms</div><div class="tags">';
+    t.synonyms.forEach(function(s){
+      h+='<span class="tag">'+esc(s.text)+'<span class="ssc">'+esc(s.scope)+'</span></span>';
+    });
+    h+='</div></div>';
+  }
+  var kp=t.parents.filter(function(p){return byId[p];});
+  if(kp.length){
+    h+='<div class="cs"><div class="csl">Is a (parent)</div><div class="tags">';
+    kp.forEach(function(p){
+      var pt=byId[p];
+      h+='<a class="tag" href="#'+esc(pt.anchor)+'">'+esc(pt.name||p)+'</a>';
+    });
+    h+='</div></div>';
+  }
+  var ch=sortIds(childrenOf[t.id]||[]);
+  if(ch.length){
+    h+='<div class="cs"><div class="csl">Children ('+ch.length+')</div><div class="tags">';
+    ch.slice(0,20).forEach(function(cid){
+      var ct=byId[cid]; if(!ct) return;
+      h+='<a class="tag" href="#'+esc(ct.anchor)+'">'+esc(ct.name||cid)+'</a>';
+    });
+    if(ch.length>20) h+='<span class="tag" style="background:#f1f5f9;color:var(--mut)">+'+(ch.length-20)+' more</span>';
+    h+='</div></div>';
+  }
+  if(t.comment) h+='<div class="cmt">'+esc(t.comment)+'</div>';
+  card.innerHTML=h;
+  tc.appendChild(card);
+});
+$('sc').textContent=TERMS.length+' items total';
+
+var curHL=null;
+function activateTerm(anchor){
+  if(curHL){
+    var prev=document.getElementById(curHL);
+    if(prev) prev.classList.remove('on');
+    var prevT=byAnchor[curHL];
+    if(prevT&&treeItems[prevT.id]) treeItems[prevT.id].classList.remove('act');
+  }
+  curHL=anchor;
+  var el=document.getElementById(anchor);
+  if(!el) return;
+  el.classList.add('on');
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){if(el) el.classList.remove('on');},3500);
+  var t=byAnchor[anchor];
+  if(t&&treeItems[t.id]){
+    var ti=treeItems[t.id];
+    ti.classList.add('act');
+    ti.scrollIntoView({behavior:'smooth',block:'nearest'});
+    var node=ti.closest('.tn');
+    while(node){
+      var par=node.parentElement;
+      if(par&&par.classList.contains('tch')){
+        par.classList.remove('cl');
+        var pn=par.closest('.tn');
+        if(pn){var tg=pn.querySelector('.ti > .tt');if(tg) tg.classList.add('op');}
+      }
+      node=par?par.closest('.tn'):null;
+    }
+  }
+}
+
+window.addEventListener('hashchange',function(){
+  var h=location.hash.slice(1);
+  if(h) activateTerm(h);
+});
+
+(function(){
+  var pb=(META.purlBase||'').replace(/\/$/,'');
+  if(pb&&!location.hash){
+    var base=pb.replace(/^https?:\/\/[^/]+/,'');
+    if(location.pathname.indexOf(base+'/')===0){
+      var seg=location.pathname.slice(base.length+1).replace(/\/$/,'');
+      if(seg&&byAnchor[seg]){
+        history.replaceState(null,'','#'+seg);
+        setTimeout(function(){activateTerm(seg);},150);
+        return;
+      }
+    }
+  }
+  if(location.hash) setTimeout(function(){activateTerm(location.hash.slice(1));},150);
+})();
+
+var sq=$('sq'),nr=$('nr'),sc=$('sc');
+var cards=Array.from(tc.querySelectorAll('.card'));
+sq.addEventListener('input',function(){
+  var q=this.value.trim().toLowerCase();
+  var shown=0;
+  var matchedIds=new Set();
+  cards.forEach(function(card){
+    var ok=!q||card.dataset.search.indexOf(q)!==-1;
+    card.classList.toggle('hid',!ok);
+    if(ok){shown++;matchedIds.add(card.dataset.tid);}
+  });
+  sc.textContent=q?(shown+' of '+TERMS.length+' items'):TERMS.length+' items total';
+  nr.style.display=shown===0?'block':'none';
+  Object.keys(treeItems).forEach(function(id){
+    treeItems[id].classList.toggle('dim',q&&!matchedIds.has(id));
+  });
+});
+</script>
+</body>
+</html>
